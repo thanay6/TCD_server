@@ -1,4 +1,5 @@
 const { Sequelize } = require('sequelize');
+const adminModule = require('../modules/admin/admin.model')
 const config = require('./database');
 
 const env = process.env.NODE_ENV || 'development';
@@ -30,4 +31,13 @@ const sequelize = new Sequelize(
   }
 );
 
-module.exports = sequelize;
+
+// Store all models
+const db = {
+  Admin : adminModule(sequelize)
+
+};
+db.sequelize = sequelize;
+db.Sequelize = Sequelize;
+
+module.exports = db;
