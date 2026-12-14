@@ -1,11 +1,12 @@
-const Admin = require('../../models/admin.model');
+// const Admin = require('./admin.model');
+const db = require('../../config/sequelize')
 
 const createAdmin = async (data) => {
-  return await Admin.create(data);
+  return await db.Admin.create(data);
 };
 
 const findAllAdmins = async () => {
-  return await Admin.findAll({
+  return await db.Admin.findAll({
     attributes: {
       exclude: ['password'],
     },
@@ -13,7 +14,7 @@ const findAllAdmins = async () => {
 };
 
 const findAdminById = async (id) => {
-  return await Admin.findByPk(id, {
+  return await db.Admin.findByPk(id, {
     attributes: {
       exclude: ['password'],
     },
@@ -21,7 +22,7 @@ const findAdminById = async (id) => {
 };
 
 const findAdminByEmail = async (email) => {
-  return await Admin.findOne({
+  return await db.Admin.findOne({
     where: { email },
   });
 };

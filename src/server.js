@@ -1,13 +1,13 @@
 require('dotenv').config();
 
 const app = require('./app');
-const sequelize = require('./config/sequelize');
+const db = require('./config/sequelize');
 
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
-    await sequelize.authenticate();
+    await db.sequelize.authenticate();
 
     console.log('MySQL connected successfully');
 
