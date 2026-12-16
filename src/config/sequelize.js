@@ -1,5 +1,8 @@
 const { Sequelize } = require('sequelize');
 const adminModule = require('../modules/admin/admin.model')
+const SkillModule = require('../modules/skills/skilsmodel')
+const LanguageModel = require('../modules/languages/languagesModel')
+const UserModel = require('../modules/users/userModel')
 const config = require('./database');
 
 const env = process.env.NODE_ENV || 'development';
@@ -34,10 +37,18 @@ const sequelize = new Sequelize(
 
 // Store all models
 const db = {
-  Admin : adminModule(sequelize)
-
+  Admin: adminModule(sequelize),
+  Skill: SkillModule(sequelize),
+  Language: LanguageModel(sequelize),
+  Users: UserModel(sequelize),
 };
+
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;
+
+// sequelize.sync({ alter: true, })
+//     .then(() => console.log('Database tables synced.'))
+//     .catch((error) => console.error('Error syncing database:', error));
+
 
 module.exports = db;
