@@ -3,6 +3,7 @@ const adminModule = require('../modules/admin/admin.model')
 const SkillModule = require('../modules/skills/skilsmodel')
 const LanguageModel = require('../modules/languages/languagesModel')
 const UserModel = require('../modules/users/userModel')
+const PlanModel = require('../modules/plans/planModel')
 const config = require('./database');
 
 const env = process.env.NODE_ENV || 'development';
@@ -41,6 +42,7 @@ const db = {
   Skill: SkillModule(sequelize),
   Language: LanguageModel(sequelize),
   Users: UserModel(sequelize),
+  Plan: PlanModel(sequelize),
 };
 
 db.sequelize = sequelize;
