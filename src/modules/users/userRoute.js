@@ -14,7 +14,7 @@ const {
 } = require("./userValidation");
 
 // Create user
-router.post("/", validate(createUserSchema), userController.createUser);
+router.post("/create", validate(createUserSchema), userController.createUser);
 
 // Get all users
 router.get("/", validate(getAllUsersSchema, "query"), userController.getAllUsers);
