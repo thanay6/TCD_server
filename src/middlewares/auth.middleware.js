@@ -34,6 +34,8 @@ const authenticate = (req, res, next) => {
       loginAs: payload.loginAs,
     };
 
+    if(loginAs === '')
+
     return next();
   } catch (error) {
     return next(new AppError('Invalid or expired authentication token', 401));
