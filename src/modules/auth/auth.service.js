@@ -4,19 +4,36 @@ const jwt = require('jsonwebtoken');
 const adminDB = require('../admin/admin.db');
 const AppError = require('../../utils/app-error');
 const getJwtConfig = require('../../config/jwt.config');
+const db = require('../../config/sequelize')
+const userRepo = require('../users/userRepository')
 
-const login = async ({ email, password, loginAs = 'admin' }) => {
+const Role = Object.freeze({
+  ADMIN: "admin",
+  CLIENT: "client",
+  CONSULTANT: "consultant",
+});
 
-  if (loginAs !== 'admin') {
-    throw new AppError(
-      `Login for ${loginAs} accounts is not available yet`,
-      501
-    );
+
+const login = async ({ email, password, loginAs = Role.ADMIN }) => {
+
+  console.log({
+    email,
+    password,
+    loginAs
+  });
+
+  let user;
+
+  if (loginAs === Role.ADMIN) {
+    user = await adminDB.findAdminByEmail(email);
+  }
+  else {
+    user = await userRepo.findByEmail(email)
   }
 
-  const admin = await adminDB.findAdminByEmail(email);
 
-  if (!admin || !(await bcrypt.compare(password, admin.password))) {
+
+  if (!user || !(await bcrypt.compare(password, user.password))) {
     throw new AppError('Invalid email or password', 401);
   }
 
@@ -24,8 +41,8 @@ const login = async ({ email, password, loginAs = 'admin' }) => {
 
   const token = jwt.sign(
     {
-      id: admin.id,
-      loginAs: 'admin',
+      id: user.id,
+      loginAs,
     },
     secret,
     {
@@ -38,18 +55,18 @@ const login = async ({ email, password, loginAs = 'admin' }) => {
     token,
     expiresIn,
     user: {
-      id: admin.id,
-      name: admin.name,
-      email: admin.email,
-      loginAs: 'admin',
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      loginAs: loginAs,
     },
   };
 };
 
 const getProfile = async (id, loginAs) => {
-  try{
+  try {
 
-    if(loginAs !== 'admin') {
+    if (loginAs !== 'admin') {
       throw new AppError(
         `Profile fetching for ${loginAs} accounts is not available yet`,
         501
@@ -60,15 +77,16 @@ const getProfile = async (id, loginAs) => {
     if (!admin) {
       throw new AppError('Admin not found', 404);
     }
-    
+
     return admin;
-    
-  }catch (error) {
+
+  } catch (error) {
     throw new AppError('Error fetching profile', 500);
   }
 }
 
 module.exports = {
   login,
-  getProfile
+  getProfile,
+  Role
 };

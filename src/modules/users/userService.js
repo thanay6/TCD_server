@@ -15,7 +15,7 @@ const createUser = async (data) => {
     }
 
     const password_hash = await bcrypt.hash(password, 10);
-    data = { name, email, password_hash, role }
+    data = { name, email, password: password_hash, role }
 
     return await userRepository.create(data);
 };

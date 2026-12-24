@@ -6,13 +6,22 @@ const login = async (req, res, next) => {
     const result = await authService.login(req.body);
 
     // Set JWT in response headers
-    res.setHeader('Authorization', `Bearer ${result.token}`);
+    res.setHeader(
+      "Authorization",
+      `Bearer ${result.token}`
+    );
+
+    // Allow React frontend to access Authorization header
+    res.setHeader(
+      "Access-Control-Expose-Headers",
+      "Authorization"
+    );
 
     // Remove token from response body
     const { token, ...responseData } = result;
 
     return res.status(200).json(
-      successResponse('Login successful', responseData)
+      successResponse("Login successful", responseData)
     );
 
   } catch (error) {
