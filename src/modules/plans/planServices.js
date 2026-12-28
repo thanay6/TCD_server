@@ -155,9 +155,35 @@ const getPlanByRazorpayId = async (razorpayPlanId) => {
 };
 
 
+// UPDATE PLAN
+const updatePlan = async (id, planData) => {
+
+    const plan = await getPlanById(id);
+
+    await plan.update(planData);
+
+    return plan;
+};
+
+
+// DELETE PLAN
+const deletePlan = async (id) => {
+
+    const plan = await getPlanById(id);
+
+    await plan.destroy();
+
+    return {
+        message: "Plan deleted successfully"
+    };
+};
+
+
 module.exports = {
     createPlan,
     getAllPlans,
     getPlanById,
-    getPlanByRazorpayId
+    getPlanByRazorpayId,
+    updatePlan,
+    deletePlan
 };

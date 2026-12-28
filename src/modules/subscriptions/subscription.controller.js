@@ -64,7 +64,22 @@ const fetchSubscription = async (req, res) => {
     }
 };
 
+const getAllSubscriptions = async (req, res, next) => {
+  try {
+    const result = await subscriptionService.getAllSubscriptions(req.query);
+
+    return res.status(200).json({
+      success: true,
+      message: "Subscriptions fetched successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
     subscribeToPlan,
     fetchSubscription,
+    getAllSubscriptions
 };

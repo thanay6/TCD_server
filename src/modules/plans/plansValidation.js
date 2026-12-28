@@ -67,6 +67,62 @@ const createPlanSchema = Joi.object({
 }).unknown(false);
 
 
+// Update Plan Schema
+const updatePlanSchema = Joi.object({
+
+    name: Joi.string()
+        .trim()
+        .min(2)
+        .max(100)
+        .messages({
+            "string.empty": "Plan name cannot be empty",
+            "string.min": "Plan name must contain at least 2 characters",
+            "string.max": "Plan name cannot exceed 100 characters"
+        }),
+
+    description: Joi.string()
+        .allow("", null),
+
+    plan_for: Joi.string()
+        .valid("CLIENT", "CONSULTANT")
+        .messages({
+            "any.only": "Plan type must be CLIENT or CONSULTANT"
+        }),
+
+    amount: Joi.number()
+        .integer()
+        .positive()
+        .max(Number.MAX_SAFE_INTEGER)
+        .messages({
+            "number.base": "Amount must be a number",
+            "number.integer": "Amount must be an integer in paise",
+            "number.positive": "Amount must be greater than zero"
+        }),
+
+    currency: Joi.string()
+        .uppercase()
+        .length(3),
+
+    is_active: Joi.boolean(),
+
+    billing_interval: Joi.string()
+        .valid("DAY", "WEEK", "MONTH", "YEAR")
+        .messages({
+            "any.only": "Billing interval must be DAY, WEEK, MONTH or YEAR"
+        }),
+
+    interval_count: Joi.number()
+        .integer()
+        .min(1),
+
+    total_billing_cycles: Joi.number()
+        .integer()
+        .min(1)
+        .allow(null)
+
+}).min(1).unknown(false);
+
+
 // Get All Plans Schema
 const getAllPlansSchema = Joi.object({
 
@@ -123,6 +179,7 @@ const getPlanByRazorpayIdSchema = Joi.object({
 
 module.exports = {
     createPlanSchema,
+    updatePlanSchema,
     getAllPlansSchema,
     getPlanByIdSchema,
     getPlanByRazorpayIdSchema

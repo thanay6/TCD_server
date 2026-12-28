@@ -4,7 +4,13 @@ const router = express.Router();
 
 const plansController = require("./planController");
 
-const { createPlanSchema, getAllPlansSchema, getPlanByIdSchema, getPlanByRazorpayIdSchema, } = require("./plansValidation");
+const {
+    createPlanSchema,
+    updatePlanSchema,
+    getAllPlansSchema,
+    getPlanByIdSchema,
+    getPlanByRazorpayIdSchema
+} = require("./plansValidation");
 
 const razorpayController = require("../razorpay/razorpayController")
 
@@ -21,8 +27,8 @@ router.get("/get-razorpay-plans", razorpayController.getAllPlansFromRazorpay);
 
 router.get("/by/:id", validateRequest(getPlanByIdSchema, "params"), plansController.getPlanById);
 
-// router.patch("/:id", validateRequest(updatePlanSchema), plansController.updatePlan);
+router.patch("/:id", validateRequest(getPlanByIdSchema, "params"), validateRequest(updatePlanSchema), plansController.updatePlan);
 
-// router.delete("/:id", plansController.deletePlan);
+router.delete("/:id", validateRequest(getPlanByIdSchema, "params"), plansController.deletePlan);
 
 module.exports = router;

@@ -1,5 +1,6 @@
 
 const skillRepository = require("./skillsRepo");
+const db = require("../../config/sequelize");
 
 const createSkill = async (data) => {
     const { name } = data;
@@ -32,7 +33,9 @@ const getAllSkills = async (search) => {
 
 
 const deleteSkill = async (id) => {
-  const deletedCount = await Skill.destroy({
+    console.log(id);
+    
+  const deletedCount = await db.Skill.destroy({
     where: { id },
   });
 

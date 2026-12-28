@@ -220,7 +220,29 @@ const fetchSubscription = async (subscription_id, user_id) => {
     }
 };
 
+const getAllSubscriptions = async (query) => {
+  const page = Math.max(Number(query.page) || 1, 1);
+  const limit = Math.min(Math.max(Number(query.limit) || 10, 1), 100);
+  const offset = (page - 1) * limit;
+
+  const result = await Subscription.findAndCountAll({
+    limit,
+    offset,
+    order: [["created_at", "DESC"]],
+  });
+
+  return {
+    subscriptions: result.rows,
+    pagination: {
+      total: result.count,
+      page,
+      limit,
+      totalPages: Math.ceil(result.count / limit),
+    },
+  };
+};
 module.exports = {
     subscribeToPlan,
     fetchSubscription,
+    getAllSubscriptions
 };
