@@ -37,7 +37,34 @@ const getAllSkills = async (req, res) => {
   }
 };
 
+
+const deleteSkill = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const deleted = await skillService.deleteSkill(id);
+
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: "Skill not found",
+        data: null,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Skill deleted successfully",
+      data: null,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
 module.exports = {
   createSkill,
   getAllSkills,
+  deleteSkill,
 };

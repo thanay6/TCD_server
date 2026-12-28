@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const Role = require('./auth.service')
 
 const loginSchema = Joi.object({
   email: Joi.string()
@@ -8,9 +9,10 @@ const loginSchema = Joi.object({
     .required(),
   password: Joi.string()
     .required(),
+
   loginAs: Joi.string()
-    .valid('admin', 'client', 'consultant')
-    .default('admin'),
+    .valid("admin", "client", "consultant")
+    .default("admin"),
 }).unknown(false);
 
 module.exports = {

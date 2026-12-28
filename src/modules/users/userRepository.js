@@ -6,19 +6,16 @@ const create = async (data) => {
 };
 
 const findById = async (id) => {
-     return await Users.findByPk(id, {
+    return await Users.findByPk(id, {
         attributes: {
-            exclude: ['password_hash']
+            exclude: ['password']
         }
     });
 };
 
 const findByEmail = async (email) => {
     return await Users.findOne({
-        where: { email },
-        attributes: {
-            exclude: ['password_hash']
-        }
+        where: { email }
     });
 };
 
@@ -46,7 +43,7 @@ const findAll = async ({ page, limit, search, status }) => {
         offset,
         order: [['created_at', 'DESC']],
         attributes: {
-            exclude: ['password_hash']
+            exclude: ['password']
         }
     });
 };

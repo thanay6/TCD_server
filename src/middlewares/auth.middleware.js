@@ -20,11 +20,15 @@ const authenticate = (req, res, next) => {
       algorithms: ['HS256'],
     });
 
+    console.log(payload);
+
+
     if (
       !payload ||
       !Number.isInteger(payload.id) ||
-      payload.id <= 0 ||
-      !validLoginTypes.includes(payload.loginAs)
+      payload.id <= 0
+      || !validLoginTypes.includes(payload.loginAs)
+      
     ) {
       return next(new AppError('Invalid or expired authentication token', 401));
     }
@@ -34,7 +38,9 @@ const authenticate = (req, res, next) => {
       loginAs: payload.loginAs,
     };
 
-    return next();
+    // if (loginAs === '')
+
+      return next();
   } catch (error) {
     return next(new AppError('Invalid or expired authentication token', 401));
   }
