@@ -30,7 +30,18 @@ const getAllSkills = async (search) => {
     return await skillRepository.getAllSkills(search?.trim());
 };
 
+
+const deleteSkill = async (id) => {
+  const deletedCount = await Skill.destroy({
+    where: { id },
+  });
+
+  return deletedCount > 0;
+};
+
+
 module.exports = {
     createSkill,
     getAllSkills,
+    deleteSkill
 };

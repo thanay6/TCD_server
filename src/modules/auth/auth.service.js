@@ -16,12 +16,6 @@ const Role = Object.freeze({
 
 const login = async ({ email, password, loginAs = Role.ADMIN }) => {
 
-  console.log({
-    email,
-    password,
-    loginAs
-  });
-
   let user;
 
   if (loginAs === Role.ADMIN) {
@@ -30,8 +24,6 @@ const login = async ({ email, password, loginAs = Role.ADMIN }) => {
   else {
     user = await userRepo.findByEmail(email)
   }
-
-
 
   if (!user || !(await bcrypt.compare(password, user.password))) {
     throw new AppError('Invalid email or password', 401);
@@ -65,25 +57,41 @@ const login = async ({ email, password, loginAs = Role.ADMIN }) => {
 
 const getProfile = async (id, loginAs) => {
   try {
+    let user;
+    let role;
 
-    if (loginAs !== 'admin') {
-      throw new AppError(
-        `Profile fetching for ${loginAs} accounts is not available yet`,
-        501
-      );
+    if (loginAs === Role.ADMIN) {
+      user = await adminDB.findAdminById(id);
+      role = Role.ADMIN;
+    } else {
+      user = await userRepo.findById(id);
+
+      if (user) {
+        role = user.role;
+      }
     }
-    const admin = await adminDB.findAdminById(id);
 
-    if (!admin) {
-      throw new AppError('Admin not found', 404);
+    if (!user) {
+      throw new AppError('User not found', 404);
     }
 
-    return admin;
+    const userData = user.get({ plain: true });
+
+    return {
+      user: {
+        ...userData,
+        role
+      }
+    };
 
   } catch (error) {
+    if (error instanceof AppError) {
+      throw error;
+    }
+
     throw new AppError('Error fetching profile', 500);
   }
-}
+};
 
 module.exports = {
   login,
